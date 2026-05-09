@@ -12,11 +12,23 @@ def bubble_sort(arr, sorting_order):
     # Get number of elements in the list
     n = len(arr_result)
 
-    if n < 10:
+    if n==0:
+        return 0
+
+    if n >= 10:
+        return 1
+    
+    else:
+        for item in arr_result:
+                if type(item)!=int:
+                    return 2
+
         # Traverse through all array elements
         for i in range(n - 1):
             # range(n) also work but outer loop will
             # repeat one time more than needed.
+            
+        
 
             # Last i elements are already in place
             for j in range(0, n - i - 1):
@@ -33,8 +45,6 @@ def bubble_sort(arr, sorting_order):
                 else:
                     # Return an empty array
                     arr_result = []
-    else:
-        arr_result = -1
 
     return arr_result
 

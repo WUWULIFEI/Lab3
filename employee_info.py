@@ -3,7 +3,7 @@ employee_data = [
     {"name": "John", "age": 30, "department": "Sales", "salary": 50000},
     {"name": "Jane", "age": 25, "department": "Marketing", "salary": 60000},
     {"name": "Mary", "age": 23, "department": "Marketing", "salary": 56000},
-    {"name": "Chloe",  "age": 35, "department": "Engineering", "salary": 70000},
+    {"name": "Chloe",  "age": 35, "department": "4", "salary": 70000},
     {"name": "Mike", "age": 32, "department": "Engineering", "salary": 65000},
     {"name": "Peter", "age": 40, "department": "Sales", "salary": 60000}
 ]
@@ -19,21 +19,33 @@ def get_employees_by_age_range(age_lower_limit, age_upper_limit):
     return result
 
 def calculate_average_salary():
+
     total = 0
-    average = 0
+    i = 0
 
-    #add your implementation to calculate here
+    for item in employee_data:
 
+        total += item["salary"]
+        i += 1
 
-    return average
+    average = total / i
+
+    """print(f"{average:.2f}")"""
+    print(int(average))
+    return (average)
 
 def get_employees_by_dept(department):
+
     result = []
 
-    # Add your implementation from here
+    for item in employee_data:
 
+        if item["department"].strip().lower() == department.strip().lower():
+
+            result.append(item)
 
     return result
+    # Add your implementation from here
 
 def display_all_records():
     print(("Name" + "\t" +"Age" +"\t" +"Department" +"\t" +"Salary" ).expandtabs(15))
@@ -47,7 +59,7 @@ def display_records(employee_info):
         print((item["name"] + "\t" + str(item["age"]) + "\t" + item["department"] + "\t" + str(item["salary"])).expandtabs(15))
 
 def display_main_menu():
-
+    print(employee_data)
     print("\n----- Employee information Tracker -----")
 
     print("Select option\n")
@@ -85,7 +97,7 @@ def display_main_menu():
         quit()
 
 def main():
-
+   
     while (True):
         display_main_menu()
 
